@@ -6,36 +6,31 @@ import pytest
 
 # метод регистрации нового курьера возвращает список из логина и пароля
 # если регистрация не удалась, возвращает пустой список
-def register_new_courier_and_return_login_password():
-    # метод генерирует строку, состоящую только из букв нижнего регистра, в качестве параметра передаём длину строки
+class Generate:
+# метод генерирует строку, состоящую только из букв нижнего регистра, в качестве параметра передаём длину строки
+    @staticmethod
     def generate_random_string(length):
         letters = string.ascii_lowercase
         random_string = ''.join(random.choice(letters) for i in range(length))
         return random_string
 
-    # создаём список, чтобы метод мог его вернуть
-    login_pass = []
-
-    # генерируем логин, пароль и имя курьера
-    login = generate_random_string(10)
-    password = generate_random_string(10)
-    first_name = generate_random_string(10)
-
-    # собираем тело запроса
-    payload = {
-        "login": login,
-        "password": password,
-        "firstName": first_name
-    }
-
-    # отправляем запрос на регистрацию курьера и сохраняем ответ в переменную response
-    response = requests.post('https://qa-scooter.praktikum-services.ru/api/v1/courier', data=payload)
-
-    # если регистрация прошла успешно (код ответа 201), добавляем в список логин и пароль курьера
-    if response.status_code == 201:
-        login_pass.append(login)
-        login_pass.append(password)
-        login_pass.append(first_name)
-
-    # возвращаем список
-    return login_pass
+# генерируем логин, пароль и имя курьера
+    @staticmethod
+    def generate_courier_data(length=10):
+        login = Generate.generate_random_string(length)
+        password = Generate.generate_random_string(length)
+        first_name = Generate.generate_random_string(length)
+        return { "login": login, 
+                "password": password, 
+                "firstName": first_name, 
+                }
+# собираем тело запроса
+    @classmethod
+    def valid_courier_payload(cls, length=10):
+        data_user = cls.generate_courier_data(length)
+        payload = {
+            "login":data_user["login"],
+            "password":data_user["password"],
+            "firstName":data_user["firstName"],
+        }
+        return payload

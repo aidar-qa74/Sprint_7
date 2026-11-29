@@ -16,7 +16,6 @@ class OrderPageData:
         'tel_number': '+79998887766',
         'delivery_date': '27.11.2026',
         'rent_days': 'двое суток',
-        #'scooter_colour': 'black',
         'comment': 'Тестовый комментарий!'}
 
 class HttpStatusCode:
